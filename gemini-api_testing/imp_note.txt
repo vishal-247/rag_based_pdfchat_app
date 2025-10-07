@@ -1,0 +1,23 @@
+As open ai api key requires payments and as we are gareed, we are using gemini but since api call of gemini and chatgpt is different, we have to do something
+
+there is a walkaround that we can use "gemini is accessible-form the open ai library" 
+---to run the same calls on gemini---
+
+
+
+--> do simple changes while creating client...
+
+//previous 
+
+client=OpenAI(
+    api_key="your api key"
+)
+
+
+//now 
+
+client=OpenAI(
+    api_key="your key",
+    base_url="https://generativelanguage.googleapis.com/v1beta/"               //redirect your calls to googles api
+                                                                              // you can this link just visiting the "gemini is accessible-form the open ai library" page
+)
